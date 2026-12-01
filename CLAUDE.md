@@ -255,3 +255,10 @@ Working name "patas" (Tagalog: even/fair). Portfolio-grade MVP first; product la
 ## Conventions
 - TypeScript strict. Keep scoring pure and provider-agnostic.
 - `TODO(claude-code)` marks deliberate open items.
+- Review before merge, every PR: `/code-review medium --fix <PR#>`, push the
+  fixes, then `/code-review low --fix <PR#>` again until it comes back clean
+  or with only nits. Merge, or offer to, only after that, and say which passes
+  ran. Never merge an unreviewed PR, even when asked to "merge". Stacked PRs:
+  review each on its own branch, merge in order. (SOP since 2026-10-07, when
+  reviews of #1, #2 and #4 caught an XSS in map tooltips, a member-cap race
+  and a dropped `:has()` rule.)
