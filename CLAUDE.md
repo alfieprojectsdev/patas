@@ -262,3 +262,14 @@ Working name "patas" (Tagalog: even/fair). Portfolio-grade MVP first; product la
   review each on its own branch, merge in order. (SOP since 2026-10-07, when
   reviews of #1, #2 and #4 caught an XSS in map tooltips, a member-cap race
   and a dropped `:has()` rule.)
+- Neon tooling (`.claude/skills/neon*`, `.mcp.json`, read-only MCP): Patas
+  uses only Neon's Postgres. Production is the `patas` project, on a different
+  Neon account from the default `neonctl` sign-in, so pass that account's
+  `--profile`. Its project id is in the console URL. Keep Neon ids out of
+  this repo (it's public). The production
+  `DATABASE_URL` is fetched per command (`docs/deploy.md`), never written to
+  `.env` / `.env.local`: `db.ts` uses Postgres whenever it's set, so dev and
+  scripts would hit production. Ignore the skills' "store it in `.env`" step
+  and pass `--no-env-pull` to `neon link` / `neon checkout`. Don't install
+  other Neon skills unless asked. Skill updates (`neon skills update`) go
+  through a PR like any other change.

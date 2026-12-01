@@ -19,3 +19,6 @@ docs/design/patas-redesign-handover/
 
 # Promo video build (npm run promo)
 out/
+
+# Neon CLI context (org, project and branch ids; `neon link`)
+.neon
