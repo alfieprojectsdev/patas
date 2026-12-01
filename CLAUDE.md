@@ -48,8 +48,8 @@ Working name "patas" (Tagalog: even/fair). Portfolio-grade MVP first; product la
   member) the API routes live instead.
 - A traffic-aware build per band would fix ORS's no-traffic bias, but it's
   not free: 5,664 cells × 500 venues is ~2.8 million elements per band, about
-  28 months of Mapbox's free 100,000 elements a month, or ~$5,400 at its
-  $2 per 1,000 rate (checked 2026-11-24). Google bills traffic-aware matrix
+  28 months of Mapbox's free 100,000 elements a month, or ~$5,500 at its
+  $2 per 1,000 rate after the free tier (checked 2026-11-24). Google bills traffic-aware matrix
   elements at its higher Pro rate. Don't start one without a costed decision.
   Live traffic per search (~100 elements for 5 people × 20 venues) fits a
   free tier, but free tiers bill past the limit, so it would need our own
@@ -256,7 +256,7 @@ Working name "patas" (Tagalog: even/fair). Portfolio-grade MVP first; product la
 - TypeScript strict. Keep scoring pure and provider-agnostic.
 - `TODO(claude-code)` marks deliberate open items.
 - Review before merge, every PR: `/code-review medium --fix <PR#>`, push the
-  fixes, then `/code-review low --fix <PR#>` again until it comes back clean
+  fixes, then `/code-review low --fix <PR#>`, repeated until it comes back clean
   or with only nits. Merge, or offer to, only after that, and say which passes
   ran. Never merge an unreviewed PR, even when asked to "merge". Stacked PRs:
   review each on its own branch, merge in order. (SOP since 2026-10-07, when
