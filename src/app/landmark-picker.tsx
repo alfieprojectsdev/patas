@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { trackEvent } from "./analytics";
 import PinFinder from "./pin-finder";
 
 /** A public landmark from /api/landmarks: its H3 cell and that cell's outline, never a point. */
@@ -36,6 +37,20 @@ export default function LandmarkPicker({
   const [searched, setSearched] = useState("");
   const [pinOpen, setPinOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const reported = useRef("");
+
+  /**
+   * Counts a search that ended on "No match": the person left the field or
+   * went to the map while the finished search for what they'd typed found
+   * nothing. Not counted per keystroke (half-typed words and typos miss too),
+   * and once per query. The event carries no text.
+   */
+  const reportNoMatch = () => {
+    const t = q.trim();
+    if (t.length < 2 || searched !== q || options.length || reported.current === t) return;
+    reported.current = t;
+    trackEvent("landmark-no-match", "Landmark search ended on no match");
+  };
 
   useEffect(() => {
     if (q.trim().length < 2) {
@@ -74,6 +89,7 @@ export default function LandmarkPicker({
     setOpen(false);
   };
   const openMap = () => {
+    reportNoMatch();
     setOpen(false);
     setPinOpen(true);
   };
@@ -132,7 +148,11 @@ export default function LandmarkPicker({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           onFocus={() => setOpen(true)}
-          onBlur={() => setTimeout(() => setOpen(false), 120)}
+          onBlur={() => {
+            // Switching apps (e.g. to ask a friend in the group chat) isn't giving up.
+            if (document.hasFocus()) reportNoMatch();
+            setTimeout(() => setOpen(false), 120);
+          }}
           onKeyDown={(e) => {
             if (!showList || !count) return;
             if (e.key === "ArrowDown") {
