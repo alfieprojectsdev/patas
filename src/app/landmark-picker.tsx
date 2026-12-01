@@ -38,16 +38,18 @@ export default function LandmarkPicker({
   const [pinOpen, setPinOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const reported = useRef("");
+  const [failed, setFailed] = useState(false);
 
   /**
    * Counts a search that ended on "No match": the person left the field or
    * went to the map while the finished search for what they'd typed found
    * nothing. Not counted per keystroke (half-typed words and typos miss too),
-   * and once per query. The event carries no text.
+   * and once per query. A failed search (400, 500) isn't a miss. Leaving
+   * before the last search comes back isn't counted. The event carries no text.
    */
   const reportNoMatch = () => {
     const t = q.trim();
-    if (t.length < 2 || searched !== q || options.length || reported.current === t) return;
+    if (t.length < 2 || searched !== q || failed || options.length || reported.current === t) return;
     reported.current = t;
     trackEvent("landmark-no-match", "Landmark search ended on no match");
   };
@@ -69,6 +71,7 @@ export default function LandmarkPicker({
         const data = await res.json();
         setOptions(data.results ?? []);
         setSearched(q);
+        setFailed(!res.ok);
         setActive(0);
         if (document.activeElement === inputRef.current) setOpen(true);
       } catch {
